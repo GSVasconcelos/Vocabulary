@@ -7,8 +7,10 @@
     android:background="?attr/appBackgroundColor">
 
     <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/appBarLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:background="?attr/appToolbarColor"
         android:elevation="0dp"
         app:elevation="0dp">
 
@@ -32,8 +34,10 @@
     </com.google.android.material.appbar.AppBarLayout>
 
     <ScrollView
+        android:id="@+id/scrollView"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:clipToPadding="false"
         android:fillViewport="true"
         app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
@@ -101,6 +105,7 @@
                         android:padding="24dp">
 
                         <TextView
+                            android:id="@+id/tvPromptCardLabel"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/primary_word_card_label"

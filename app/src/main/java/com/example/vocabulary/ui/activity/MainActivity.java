@@ -6,10 +6,6 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.Toast;
 
-import androidx.activity.EdgeToEdge;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
@@ -19,6 +15,8 @@ import com.example.vocabulary.databinding.ActivityMainBinding;
 import com.example.vocabulary.databinding.DialogAddListBinding;
 import com.example.vocabulary.ui.adapter.VocabularyListAdapter;
 import com.example.vocabulary.ui.util.AccentInputHelper;
+import com.example.vocabulary.ui.util.StreakManager;
+import com.example.vocabulary.ui.util.WindowInsetsHelper;
 import com.example.vocabulary.ui.viewmodel.VocabularyViewModel;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
@@ -31,16 +29,12 @@ public class MainActivity extends BaseActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
-        setContentView(R.layout.activity_main);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.layout_activity_main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
-
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+
+        WindowInsetsHelper.applyTopBarInsets(binding.appBarLayout);
+        WindowInsetsHelper.applyBottomScrollInsets(binding.rvLists);
+        WindowInsetsHelper.applyFabInsets(binding.fabAddList);
 
         viewModel = new ViewModelProvider(this).get(VocabularyViewModel.class);
 
@@ -48,6 +42,40 @@ public class MainActivity extends BaseActivity {
         setupRecyclerView();
         setupListeners();
         observeViewModel();
+        updateDailyStreakCard();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        updateDailyStreakCard();
+    }
+
+    private void updateDailyStreakCard() {
+        StreakManager.StreakStatus status = StreakManager.getStatus(this);
+        String streakTitle = status.streakDays == 1
+                ? getString(R.string.daily_streak_single, status.streakDays)
+                : getString(R.string.daily_streak_multiple, status.streakDays);
+        binding.tvDailyStreakTitle.setText(streakTitle);
+
+        int cappedProgress = Math.min(status.todayCorrect, status.dailyGoal);
+        binding.progressDailyGoal.setMax(status.dailyGoal);
+        binding.progressDailyGoal.setProgress(cappedProgress);
+
+        if (status.completedToday) {
+            binding.tvDailyGoalProgress.setText(
+                    getString(R.string.daily_goal_progress_done, status.todayCorrect, status.dailyGoal)
+            );
+            binding.tvDailyStreakSubtitle.setText(R.string.daily_goal_done_subtitle);
+        } else {
+            binding.tvDailyGoalProgress.setText(
+                    getString(R.string.daily_goal_progress, status.todayCorrect, status.dailyGoal)
+            );
+            int remaining = Math.max(0, status.dailyGoal - status.todayCorrect);
+            binding.tvDailyStreakSubtitle.setText(
+                    getString(R.string.daily_goal_remaining_subtitle, remaining)
+            );
+        }
     }
 
     private void setupToolbar() {

@@ -45,10 +45,10 @@ public class VocabularyViewModel extends AndroidViewModel {
         repository.deleteList(listId);
     }
 
-    public void addWord(long listId, String primaryText, String associationText) {
+    public void addWord(long listId, String primaryText, String associationText, String associationText2, String associationText3) {
         if (primaryText == null || primaryText.trim().isEmpty()) return;
         if (associationText == null || associationText.trim().isEmpty()) return;
-        repository.insertItem(listId, primaryText, associationText);
+        repository.insertItem(listId, primaryText, associationText, associationText2, associationText3);
     }
 
     public void deleteWord(VocabularyItem item) {

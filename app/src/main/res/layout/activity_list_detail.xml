@@ -7,8 +7,10 @@
     android:background="?attr/appBackgroundColor">
 
     <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/appBarLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:background="?attr/appToolbarColor"
         android:elevation="0dp"
         app:elevation="0dp">
 
@@ -19,7 +21,7 @@
             android:background="?attr/appToolbarColor"
             app:navigationIcon="@android:drawable/ic_menu_revert"
             app:navigationIconTint="?attr/appToolbarTextColor"
-            app:title="Lista"
+            app:title="@string/my_lists"
             app:titleTextColor="?attr/appToolbarTextColor" />
     </com.google.android.material.appbar.AppBarLayout>
 
@@ -114,8 +116,8 @@
         android:layout_margin="24dp"
         android:backgroundTint="?attr/colorPrimary"
         android:text="@string/add_word"
-        android:textColor="@color/white"
+        android:textColor="?attr/colorOnPrimary"
         app:icon="@android:drawable/ic_input_add"
-        app:iconTint="@color/white" />
+        app:iconTint="?attr/colorOnPrimary" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

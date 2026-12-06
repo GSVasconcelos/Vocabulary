@@ -6,6 +6,7 @@ import com.example.vocabulary.R;
 import com.example.vocabulary.databinding.ActivitySettingsBinding;
 import com.example.vocabulary.ui.util.LocaleManager;
 import com.example.vocabulary.ui.util.ThemeManager;
+import com.example.vocabulary.ui.util.WindowInsetsHelper;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 public class SettingsActivity extends BaseActivity {
@@ -17,6 +18,9 @@ public class SettingsActivity extends BaseActivity {
         super.onCreate(savedInstanceState);
         binding = ActivitySettingsBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
+
+        WindowInsetsHelper.applyTopBarInsets(binding.appBarLayout);
+        WindowInsetsHelper.applyBottomScrollInsets(binding.scrollView);
 
         setupToolbar();
         setupViews();

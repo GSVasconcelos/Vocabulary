@@ -4,12 +4,13 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?attr/appBackgroundColor"
-    android:id="@+id/layout_activity_main">
+    android:background="?attr/appBackgroundColor">
 
     <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/appBarLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:background="?attr/appToolbarColor"
         android:elevation="0dp"
         app:elevation="0dp">
 
@@ -22,51 +23,129 @@
             app:titleTextColor="?attr/appToolbarTextColor" />
     </com.google.android.material.appbar.AppBarLayout>
 
-    <FrameLayout
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:orientation="vertical"
         app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rvLists"
+        <!-- Card de Ofensiva Diária (Daily Streak) -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardDailyStreak"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:clipToPadding="false"
-            android:paddingVertical="8dp"
-            tools:listitem="@layout/item_vocabulary_list" />
-
-        <LinearLayout
-            android:id="@+id/llEmptyState"
-            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:gravity="center"
-            android:orientation="vertical"
-            android:padding="24dp"
-            android:visibility="gone"
-            tools:visibility="visible">
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="4dp"
+            app:cardBackgroundColor="?attr/appCardBackgroundColor"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="2dp"
+            app:strokeColor="?attr/appCardStrokeColor"
+            app:strokeWidth="1dp">
 
-            <TextView
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tvDailyStreakTitle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:textColor="?attr/appTextPrimaryColor"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        tools:text="🔥 3 dias de ofensiva" />
+
+                    <TextView
+                        android:id="@+id/tvDailyGoalProgress"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_badge"
+                        android:paddingHorizontal="10dp"
+                        android:paddingVertical="4dp"
+                        android:textColor="?attr/appBadgeTextColor"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        tools:text="12 / 30" />
+                </LinearLayout>
+
+                <com.google.android.material.progressindicator.LinearProgressIndicator
+                    android:id="@+id/progressDailyGoal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:max="30"
+                    app:indicatorColor="?attr/colorPrimary"
+                    app:trackColor="?attr/appCardStrokeColor"
+                    app:trackCornerRadius="4dp"
+                    tools:progress="12" />
+
+                <TextView
+                    android:id="@+id/tvDailyStreakSubtitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="@string/daily_goal_subtitle"
+                    android:textColor="?attr/appTextSecondaryColor"
+                    android:textSize="12sp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvLists"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:paddingTop="4dp"
+                android:paddingBottom="96dp"
+                tools:listitem="@layout/item_vocabulary_list" />
+
+            <LinearLayout
+                android:id="@+id/llEmptyState"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_gravity="center"
                 android:gravity="center"
-                android:text="@string/empty_lists"
-                android:textColor="?attr/appTextSecondaryColor"
-                android:textSize="16sp" />
-        </LinearLayout>
-    </FrameLayout>
+                android:orientation="vertical"
+                android:padding="24dp"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="@string/empty_lists"
+                    android:textColor="?attr/appTextSecondaryColor"
+                    android:textSize="16sp" />
+            </LinearLayout>
+        </FrameLayout>
+    </LinearLayout>
 
     <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
         android:id="@+id/fabAddList"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|end"
-        android:layout_marginRight="25dp"
-        android:layout_marginBottom="40dp"
+        android:layout_margin="24dp"
         android:backgroundTint="?attr/colorPrimary"
         android:text="@string/add_list"
-        android:textColor="@color/white"
+        android:textColor="?attr/colorOnPrimary"
         app:icon="@android:drawable/ic_input_add"
-        app:iconTint="@color/white" />
+        app:iconTint="?attr/colorOnPrimary" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

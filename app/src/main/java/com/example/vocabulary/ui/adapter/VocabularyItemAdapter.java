@@ -63,7 +63,7 @@ public class VocabularyItemAdapter extends RecyclerView.Adapter<VocabularyItemAd
 
         void bind(VocabularyItem item) {
             binding.tvPrimaryWord.setText(item.getPrimaryText());
-            binding.tvAssociationWord.setText(item.getAssociationText());
+            binding.tvAssociationWord.setText(item.formatAssociations(" • "));
 
             Context context = binding.getRoot().getContext();
             String stats = context.getString(R.string.review_stats, item.getReviewCount(), item.getCorrectCount());

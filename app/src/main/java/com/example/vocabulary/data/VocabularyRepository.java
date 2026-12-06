@@ -64,12 +64,21 @@ public class VocabularyRepository {
         });
     }
 
-    public void insertItem(long listId, String primaryText, String associationText) {
+    public void insertItem(long listId, String primaryText, String associationText, String associationText2, String associationText3) {
         executorService.execute(() -> {
+            String assoc2 = (associationText2 != null && !associationText2.trim().isEmpty())
+                    ? associationText2.trim()
+                    : null;
+            String assoc3 = (associationText3 != null && !associationText3.trim().isEmpty())
+                    ? associationText3.trim()
+                    : null;
+
             VocabularyItem item = new VocabularyItem(
                     listId,
                     primaryText.trim(),
                     associationText.trim(),
+                    assoc2,
+                    assoc3,
                     0,
                     0
             );

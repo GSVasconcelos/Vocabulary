@@ -2,28 +2,43 @@
     <string name="app_name">Vocabulary</string>
     <string name="my_lists">My Lists</string>
     <string name="add_list">New List</string>
-    <string name="list_name_hint">List name (e.g., English, Mandarin, Verses)</string>
-    <string name="list_desc_hint">Description or category (optional)</string>
+    <string name="list_name_hint">List name</string>
+    <string name="list_desc_hint">Description (optional)</string>
     <string name="empty_lists">No lists created yet.\nTap the + button below to get started!</string>
-    <string name="empty_words">No words in this list yet.\nAdd words to start practicing!</string>
+    <string name="empty_words">No words in this list yet.\nAdd words or simple phrases to start practicing!</string>
     <string name="add_word">Add Word</string>
-    <string name="primary_text_hint">Primary Word/Text (e.g., House, 谢谢, Jn 3:16)</string>
-    <string name="association_text_hint">Association/Meaning (e.g., Casa, Thanks, ...)</string>
+    <string name="primary_text_hint">Primary word or phrase</string>
+    <string name="association_text_hint">Associated text 1 (required)</string>
+    <string name="association_text_2_hint">Associated text 2 (optional)</string>
+    <string name="association_text_3_hint">Associated text 3 (optional)</string>
     <string name="save">Save</string>
     <string name="cancel">Cancel</string>
     <string name="start_game">Shuffle</string>
+    <string name="choose_sort_mode">Practice Mode</string>
+    <string name="sort_mode_normal">Primary → Associated</string>
+    <string name="sort_mode_reverse">Associated → Primary</string>
     <string name="check_answer">Check</string>
     <string name="next_word">Next Word</string>
     <string name="finish_game">Finish Session</string>
-    <string name="your_answer_hint">Type the associated word…</string>
+    <string name="your_answer_hint">Type your answer…</string>
     <string name="correct_feedback">Awesome! You got it right! 🎉</string>
     <string name="wrong_feedback">Not quite right! ❌</string>
     <string name="score_label">Score: %1$d / %2$d</string>
     <string name="delete">Delete</string>
     <string name="confirm_delete_list">Delete the list \"%1$s\"? All words inside it will be lost.</string>
-    <string name="confirm_delete_word">Are you sure you want to delete the word \"%1$s\" from this list?</string>
+    <string name="confirm_delete_word">Are you sure you want to delete \"%1$s\" from this list?</string>
     <string name="delete_word_title">Delete Word</string>
     <string name="delete_list_title">Delete List</string>
+
+    <!-- Daily Streak -->
+    <string name="daily_streak_single">🔥 %1$d day streak</string>
+    <string name="daily_streak_multiple">🔥 %1$d days streak</string>
+    <string name="daily_goal_progress">%1$d / %2$d today</string>
+    <string name="daily_goal_progress_done">✅ %1$d / %2$d</string>
+    <string name="daily_goal_subtitle">Get 30 words right per day to keep your streak</string>
+    <string name="daily_goal_remaining_subtitle">%1$d more correct words today to earn +1 streak day</string>
+    <string name="daily_goal_done_subtitle">Daily goal complete! Your streak for today is safe.</string>
+    <string name="daily_goal_completed_toast">🔥 Daily goal complete! Streak: %1$d day(s)!</string>
 
     <!-- Settings -->
     <string name="settings">Settings</string>
@@ -42,12 +57,13 @@
     <string name="choose_language">Choose Language</string>
 
     <string name="about_section">About</string>
-    <string name="app_description">An app designed to boost vocabulary and active recall using dynamic lists and gamified sessions.</string>
+    <string name="app_description">An app designed to boost vocabulary and active recall of words and simple phrases using dynamic lists and gamified sessions.</string>
     <string name="version_label">Version 1.0</string>
 
     <!-- Quiz / Recall Game -->
     <string name="recap_title">Recall</string>
-    <string name="primary_word_card_label">Primary Word / Text</string>
+    <string name="primary_word_card_label">Primary Word / Phrase</string>
+    <string name="association_word_card_label">Associated Text</string>
     <string name="word_progress">Word %1$d of %2$d</string>
     <string name="streak_badge">🔥 %1$d in a row</string>
     <string name="expected_answer">Expected answer: %1$s</string>
@@ -59,7 +75,7 @@
 
     <!-- Alerts and Toasts -->
     <string name="toast_list_name_empty">List name cannot be blank</string>
-    <string name="toast_fill_both_fields">Please fill both the primary word and the association</string>
+    <string name="toast_fill_both_fields">Please fill the primary text and at least the 1st associated text</string>
     <string name="toast_add_word_first">Add at least one word before starting recall!</string>
     <string name="toast_invalid_list">Invalid list</string>
     <string name="word_count_single">1 word</string>

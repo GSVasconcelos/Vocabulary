@@ -2,28 +2,43 @@
     <string name="app_name">Vocabulary</string>
     <string name="my_lists">Mes Listes</string>
     <string name="add_list">Nouvelle Liste</string>
-    <string name="list_name_hint">Nom de la liste (ex: Anglais, Mandarin, Versets)</string>
-    <string name="list_desc_hint">Description ou catégorie (facultatif)</string>
+    <string name="list_name_hint">Nom de la liste</string>
+    <string name="list_desc_hint">Description (facultatif)</string>
     <string name="empty_lists">Aucune liste créée pour le moment.\nAppuyez sur le bouton + ci-dessous pour commencer !</string>
-    <string name="empty_words">Aucun mot dans cette liste.\nAjoutez des mots pour commencer à réviser !</string>
+    <string name="empty_words">Aucun mot dans cette liste.\nAjoutez des mots ou des phrases simples pour commencer à réviser !</string>
     <string name="add_word">Ajouter un Mot</string>
-    <string name="primary_text_hint">Mot / Texte Principal (ex: House, 谢谢, Jn 3:16)</string>
-    <string name="association_text_hint">Association / Sens (ex: Maison, Merci, ...)</string>
+    <string name="primary_text_hint">Mot ou phrase principale</string>
+    <string name="association_text_hint">Texte associé 1 (obligatoire)</string>
+    <string name="association_text_2_hint">Texte associé 2 (facultatif)</string>
+    <string name="association_text_3_hint">Texte associé 3 (facultatif)</string>
     <string name="save">Enregistrer</string>
     <string name="cancel">Annuler</string>
     <string name="start_game">Mélanger</string>
+    <string name="choose_sort_mode">Mode de Révision</string>
+    <string name="sort_mode_normal">Principal → Associé</string>
+    <string name="sort_mode_reverse">Associé → Principal</string>
     <string name="check_answer">Vérifier</string>
     <string name="next_word">Mot Suivant</string>
     <string name="finish_game">Terminer la Session</string>
-    <string name="your_answer_hint">Tapez le mot associé…</string>
+    <string name="your_answer_hint">Tapez votre réponse…</string>
     <string name="correct_feedback">Bravo ! C\'est exact ! 🎉</string>
     <string name="wrong_feedback">Pas tout à fait ! ❌</string>
     <string name="score_label">Score : %1$d / %2$d</string>
     <string name="delete">Supprimer</string>
     <string name="confirm_delete_list">Supprimer la liste \"%1$s\" ? Tous les mots qu\'elle contient seront perdus.</string>
-    <string name="confirm_delete_word">Voulez-vous vraiment supprimer le mot \"%1$s\" de cette liste ?</string>
+    <string name="confirm_delete_word">Voulez-vous vraiment supprimer \"%1$s\" de cette liste ?</string>
     <string name="delete_word_title">Supprimer le Mot</string>
     <string name="delete_list_title">Supprimer la Liste</string>
+
+    <!-- Série quotidienne -->
+    <string name="daily_streak_single">🔥 %1$d jour de série</string>
+    <string name="daily_streak_multiple">🔥 %1$d jours de série</string>
+    <string name="daily_goal_progress">%1$d / %2$d aujourd\'hui</string>
+    <string name="daily_goal_progress_done">✅ %1$d / %2$d</string>
+    <string name="daily_goal_subtitle">Trouvez 30 mots par jour pour maintenir votre série</string>
+    <string name="daily_goal_remaining_subtitle">Plus que %1$d mots corrects aujourd\'hui pour gagner +1 jour</string>
+    <string name="daily_goal_done_subtitle">Objectif du jour atteint ! Votre série est validée.</string>
+    <string name="daily_goal_completed_toast">🔥 Objectif du jour atteint ! Série : %1$d jour(s) !</string>
 
     <!-- Paramètres -->
     <string name="settings">Paramètres</string>
@@ -42,12 +57,13 @@
     <string name="choose_language">Choisir la Langue</string>
 
     <string name="about_section">À propos</string>
-    <string name="app_description">Application conçue pour enrichir le vocabulaire et la mémorisation active grâce à des listes dynamiques et des sessions ludiques.</string>
+    <string name="app_description">Application conçue pour enrichir le vocabulaire et la mémorisation active de mots et phrases simples grâce à des listes dynamiques et des sessions ludiques.</string>
     <string name="version_label">Version 1.0</string>
 
     <!-- Récapitulation / Jeu -->
     <string name="recap_title">Récapitulation</string>
-    <string name="primary_word_card_label">Mot / Texte Principal</string>
+    <string name="primary_word_card_label">Mot / Phrase Principale</string>
+    <string name="association_word_card_label">Texte Associé</string>
     <string name="word_progress">Mot %1$d sur %2$d</string>
     <string name="streak_badge">🔥 %1$d d\'affilée</string>
     <string name="expected_answer">Réponse attendue : %1$s</string>
@@ -59,7 +75,7 @@
 
     <!-- Alertes et Toasts -->
     <string name="toast_list_name_empty">Le nom de la liste ne peut pas être vide</string>
-    <string name="toast_fill_both_fields">Veuillez renseigner le mot principal et l\'association</string>
+    <string name="toast_fill_both_fields">Veuillez renseigner le texte principal et au moins le 1er texte associé</string>
     <string name="toast_add_word_first">Ajoutez au moins un mot avant de commencer la révision !</string>
     <string name="toast_invalid_list">Liste invalide</string>
     <string name="word_count_single">1 mot</string>

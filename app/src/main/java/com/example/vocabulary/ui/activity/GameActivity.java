@@ -4,25 +4,28 @@ import android.os.Bundle;
 import android.util.TypedValue;
 import android.view.View;
 import android.view.inputmethod.EditorInfo;
+import android.widget.Toast;
 
 import androidx.lifecycle.ViewModelProvider;
 
 import com.example.vocabulary.R;
-import com.example.vocabulary.data.model.VocabularyItem;
 import com.example.vocabulary.databinding.ActivityGameBinding;
 import com.example.vocabulary.ui.util.AccentInputHelper;
+import com.example.vocabulary.ui.util.WindowInsetsHelper;
 import com.example.vocabulary.ui.viewmodel.GameViewModel;
 
 public class GameActivity extends BaseActivity {
 
     public static final String EXTRA_LIST_ID = "extra_list_id";
     public static final String EXTRA_LIST_NAME = "extra_list_name";
+    public static final String EXTRA_REVERSE_MODE = "extra_reverse_mode";
 
     private ActivityGameBinding binding;
     private GameViewModel viewModel;
 
     private long listId = -1L;
     private String listName = "";
+    private boolean reverseMode = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -30,9 +33,13 @@ public class GameActivity extends BaseActivity {
         binding = ActivityGameBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
+        WindowInsetsHelper.applyTopBarInsets(binding.appBarLayout);
+        WindowInsetsHelper.applyBottomScrollInsets(binding.scrollView);
+
         listId = getIntent().getLongExtra(EXTRA_LIST_ID, -1L);
         listName = getIntent().getStringExtra(EXTRA_LIST_NAME);
         if (listName == null) listName = "";
+        reverseMode = getIntent().getBooleanExtra(EXTRA_REVERSE_MODE, false);
 
         viewModel = new ViewModelProvider(this).get(GameViewModel.class);
 
@@ -40,7 +47,9 @@ public class GameActivity extends BaseActivity {
         setupListeners();
         observeViewModel();
 
-        viewModel.loadAndStartGame(listId);
+        if (savedInstanceState == null) {
+            viewModel.loadAndStartGame(listId, reverseMode);
+        }
     }
 
     private void setupToolbar() {
@@ -51,7 +60,7 @@ public class GameActivity extends BaseActivity {
     }
 
     private void setupListeners() {
-        // Suporte para digitação de palavras com acentos (Água, Lâmpada, Avião)
+        // Suporte para digitação de palavras com acentos
         AccentInputHelper.attach(binding.etUserAnswer);
 
         binding.btnCheckAnswer.setOnClickListener(v -> submitAnswer());
@@ -76,7 +85,7 @@ public class GameActivity extends BaseActivity {
             if (binding.etUserAnswer.getText() != null) {
                 binding.etUserAnswer.getText().clear();
             }
-            viewModel.loadAndStartGame(listId);
+            viewModel.loadAndStartGame(listId, viewModel.isReverseMode());
         });
 
         binding.btnBackToList.setOnClickListener(v -> finish());
@@ -96,6 +105,14 @@ public class GameActivity extends BaseActivity {
     }
 
     private void observeViewModel() {
+        viewModel.getIsReverseMode().observe(this, isReverse -> {
+            if (Boolean.TRUE.equals(isReverse)) {
+                binding.tvPromptCardLabel.setText(R.string.association_word_card_label);
+            } else {
+                binding.tvPromptCardLabel.setText(R.string.primary_word_card_label);
+            }
+        });
+
         viewModel.getIsGameFinished().observe(this, finished -> {
             if (Boolean.TRUE.equals(finished)) {
                 binding.layoutPlaying.setVisibility(View.GONE);
@@ -113,9 +130,9 @@ public class GameActivity extends BaseActivity {
             }
         });
 
-        viewModel.getCurrentWord().observe(this, word -> {
-            if (word != null) {
-                binding.tvPrimaryWord.setText(word.getPrimaryText());
+        viewModel.getPromptText().observe(this, text -> {
+            if (text != null) {
+                binding.tvPrimaryWord.setText(text);
             }
         });
 
@@ -128,6 +145,17 @@ public class GameActivity extends BaseActivity {
                 binding.tvStreakBadge.setText(getString(R.string.streak_badge, streak));
             } else {
                 binding.tvStreakBadge.setVisibility(View.GONE);
+            }
+        });
+
+        viewModel.getDailyGoalCompletedStreak().observe(this, newStreak -> {
+            if (newStreak != null) {
+                Toast.makeText(
+                        GameActivity.this,
+                        getString(R.string.daily_goal_completed_toast, newStreak),
+                        Toast.LENGTH_LONG
+                ).show();
+                viewModel.consumeDailyGoalCompleted();
             }
         });
 
