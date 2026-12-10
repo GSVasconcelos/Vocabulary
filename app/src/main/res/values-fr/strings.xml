@@ -6,17 +6,25 @@
     <string name="list_desc_hint">Description (facultatif)</string>
     <string name="empty_lists">Aucune liste créée pour le moment.\nAppuyez sur le bouton + ci-dessous pour commencer !</string>
     <string name="empty_words">Aucun mot dans cette liste.\nAjoutez des mots ou des phrases simples pour commencer à réviser !</string>
+    <string name="empty_search_results">Aucun mot trouvé pour votre recherche.</string>
     <string name="add_word">Ajouter un Mot</string>
     <string name="primary_text_hint">Mot ou phrase principale</string>
+    <string name="simple_word_hint">Mot ou terme</string>
+    <string name="dict_word_hint">Mot principal</string>
+    <string name="dict_description_hint">Description ou définition</string>
     <string name="association_text_hint">Texte associé 1 (obligatoire)</string>
     <string name="association_text_2_hint">Texte associé 2 (facultatif)</string>
     <string name="association_text_3_hint">Texte associé 3 (facultatif)</string>
     <string name="save">Enregistrer</string>
     <string name="cancel">Annuler</string>
+    <string name="edit">Modifier</string>
     <string name="start_game">Mélanger</string>
     <string name="choose_sort_mode">Mode de Révision</string>
+    <string name="choose_sort_mode_subtitle">Choisissez la direction de l\'exercice :</string>
     <string name="sort_mode_normal">Principal → Associé</string>
+    <string name="sort_mode_normal_desc">Affiche le texte principal et vous tapez l\'associé</string>
     <string name="sort_mode_reverse">Associé → Principal</string>
+    <string name="sort_mode_reverse_desc">Affiche 1 texte associé et vous tapez le principal</string>
     <string name="check_answer">Vérifier</string>
     <string name="next_word">Mot Suivant</string>
     <string name="finish_game">Terminer la Session</string>
@@ -29,6 +37,53 @@
     <string name="confirm_delete_word">Voulez-vous vraiment supprimer \"%1$s\" de cette liste ?</string>
     <string name="delete_word_title">Supprimer le Mot</string>
     <string name="delete_list_title">Supprimer la Liste</string>
+
+    <!-- Types de liste -->
+    <string name="list_type_label">Type de liste</string>
+    <string name="list_type_standard_title">Vocabulaire (Principal + Associé)</string>
+    <string name="list_type_standard_desc">Enregistre un mot principal et jusqu\'à 3 associés (max 20 caractères)</string>
+    <string name="list_type_simple_title">Liste Simple (Mots Uniquement)</string>
+    <string name="list_type_simple_desc">Enregistre uniquement les mots sans associations ni jeu (max 20 caractères)</string>
+    <string name="list_type_dictionary_title">Dictionnaire (Mot + Description)</string>
+    <string name="list_type_dictionary_desc">Enregistre mot et texte explicatif avec détails, classe grammaticale et jeu par définition</string>
+    <string name="list_type_standard_badge">Vocabulaire</string>
+    <string name="list_type_simple_badge">Simple</string>
+    <string name="list_type_dictionary_badge">Dictionnaire</string>
+
+    <!-- Recherche et Tri -->
+    <string name="search_words_hint">Rechercher des mots…</string>
+    <string name="sort_by_title">Trier la liste par</string>
+    <string name="sort_order_newest">Plus récents d\'abord</string>
+    <string name="sort_order_oldest">Plus anciens d\'abord</string>
+    <string name="sort_order_alpha_asc">Ordre alphabétique (A → Z)</string>
+    <string name="sort_order_alpha_desc">Ordre alphabétique (Z → A)</string>
+
+    <!-- Détails du mot -->
+    <string name="word_detail_title">Détails du Mot</string>
+    <string name="dict_word_label">Mot</string>
+    <string name="dict_description_label">Description</string>
+    <string name="part_of_speech_label">Classe Grammaticale</string>
+    <string name="part_of_speech_empty">Non définie</string>
+    <string name="part_of_speech_tap_hint">Appuyez pour ajouter ou modifier la classe grammaticale</string>
+    <string name="choose_part_of_speech">Classe Grammaticale</string>
+    <string name="part_of_speech_custom_hint">Saisissez la classe grammaticale</string>
+    <string name="clear_part_of_speech">Effacer</string>
+    <string name="edit_word_and_desc">Modifier le Mot et la Description</string>
+
+    <string-array name="parts_of_speech_options">
+        <item>Nom</item>
+        <item>Verbe</item>
+        <item>Adjectif</item>
+        <item>Adverbe</item>
+        <item>Pronom</item>
+        <item>Préposition</item>
+        <item>Conjonction</item>
+        <item>Interjection</item>
+        <item>Article</item>
+        <item>Numéral</item>
+        <item>Expression</item>
+        <item>Autre (saisir…)</item>
+    </string-array>
 
     <!-- Série quotidienne -->
     <string name="daily_streak_single">🔥 %1$d jour de série</string>
@@ -76,6 +131,8 @@
     <!-- Alertes et Toasts -->
     <string name="toast_list_name_empty">Le nom de la liste ne peut pas être vide</string>
     <string name="toast_fill_both_fields">Veuillez renseigner le texte principal et au moins le 1er texte associé</string>
+    <string name="toast_fill_primary_field">Veuillez saisir un mot avant d\'enregistrer</string>
+    <string name="toast_fill_dict_fields">Veuillez renseigner le mot et la description</string>
     <string name="toast_add_word_first">Ajoutez au moins un mot avant de commencer la révision !</string>
     <string name="toast_invalid_list">Liste invalide</string>
     <string name="word_count_single">1 mot</string>

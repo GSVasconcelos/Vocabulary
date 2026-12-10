@@ -5,13 +5,15 @@ public class VocabularyListWithCount {
     private String name;
     private String description;
     private long createdAt;
+    private int listType;
     private int itemCount;
 
-    public VocabularyListWithCount(long id, String name, String description, long createdAt, int itemCount) {
+    public VocabularyListWithCount(long id, String name, String description, long createdAt, int listType, int itemCount) {
         this.id = id;
         this.name = name;
         this.description = description;
         this.createdAt = createdAt;
+        this.listType = listType;
         this.itemCount = itemCount;
     }
 
@@ -45,6 +47,14 @@ public class VocabularyListWithCount {
 
     public void setCreatedAt(long createdAt) {
         this.createdAt = createdAt;
+    }
+
+    public int getListType() {
+        return listType;
+    }
+
+    public void setListType(int listType) {
+        this.listType = listType;
     }
 
     public int getItemCount() {

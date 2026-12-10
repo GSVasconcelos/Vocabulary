@@ -9,6 +9,7 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.vocabulary.R;
+import com.example.vocabulary.data.model.VocabularyList;
 import com.example.vocabulary.data.model.VocabularyListWithCount;
 import com.example.vocabulary.databinding.ItemVocabularyListBinding;
 
@@ -78,6 +79,16 @@ public class VocabularyListAdapter extends RecyclerView.Adapter<VocabularyListAd
                     ? context.getString(R.string.word_count_single)
                     : context.getString(R.string.word_count_multiple, item.getItemCount());
             binding.tvItemCount.setText(countLabel);
+
+            int typeLabelRes;
+            if (item.getListType() == VocabularyList.TYPE_SIMPLE) {
+                typeLabelRes = R.string.list_type_simple_badge;
+            } else if (item.getListType() == VocabularyList.TYPE_DICTIONARY) {
+                typeLabelRes = R.string.list_type_dictionary_badge;
+            } else {
+                typeLabelRes = R.string.list_type_standard_badge;
+            }
+            binding.tvListTypeBadge.setText(typeLabelRes);
 
             binding.getRoot().setOnClickListener(v -> {
                 if (listener != null) {

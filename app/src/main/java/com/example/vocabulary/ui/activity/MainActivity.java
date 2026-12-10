@@ -2,6 +2,7 @@ package com.example.vocabulary.ui.activity;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.TypedValue;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.Toast;
@@ -10,6 +11,7 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.example.vocabulary.R;
+import com.example.vocabulary.data.model.VocabularyList;
 import com.example.vocabulary.data.model.VocabularyListWithCount;
 import com.example.vocabulary.databinding.ActivityMainBinding;
 import com.example.vocabulary.databinding.DialogAddListBinding;
@@ -18,6 +20,7 @@ import com.example.vocabulary.ui.util.AccentInputHelper;
 import com.example.vocabulary.ui.util.StreakManager;
 import com.example.vocabulary.ui.util.WindowInsetsHelper;
 import com.example.vocabulary.ui.viewmodel.VocabularyViewModel;
+import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 public class MainActivity extends BaseActivity {
@@ -127,6 +130,7 @@ public class MainActivity extends BaseActivity {
         Intent intent = new Intent(this, ListDetailActivity.class);
         intent.putExtra(ListDetailActivity.EXTRA_LIST_ID, list.getId());
         intent.putExtra(ListDetailActivity.EXTRA_LIST_NAME, list.getName());
+        intent.putExtra(ListDetailActivity.EXTRA_LIST_TYPE, list.getListType());
         startActivity(intent);
     }
 
@@ -135,6 +139,22 @@ public class MainActivity extends BaseActivity {
 
         AccentInputHelper.attach(dialogBinding.etListName);
         AccentInputHelper.attach(dialogBinding.etListDescription);
+
+        final int[] selectedType = {VocabularyList.TYPE_STANDARD};
+        updateListTypeSelectionUI(dialogBinding, selectedType[0]);
+
+        dialogBinding.cardTypeStandard.setOnClickListener(v -> {
+            selectedType[0] = VocabularyList.TYPE_STANDARD;
+            updateListTypeSelectionUI(dialogBinding, selectedType[0]);
+        });
+        dialogBinding.cardTypeSimple.setOnClickListener(v -> {
+            selectedType[0] = VocabularyList.TYPE_SIMPLE;
+            updateListTypeSelectionUI(dialogBinding, selectedType[0]);
+        });
+        dialogBinding.cardTypeDictionary.setOnClickListener(v -> {
+            selectedType[0] = VocabularyList.TYPE_DICTIONARY;
+            updateListTypeSelectionUI(dialogBinding, selectedType[0]);
+        });
 
         new MaterialAlertDialogBuilder(this)
                 .setView(dialogBinding.getRoot())
@@ -147,13 +167,51 @@ public class MainActivity extends BaseActivity {
                             : "";
 
                     if (!name.isEmpty()) {
-                        viewModel.createList(name, description);
+                        viewModel.createList(name, description, selectedType[0]);
                     } else {
                         Toast.makeText(MainActivity.this, R.string.toast_list_name_empty, Toast.LENGTH_SHORT).show();
                     }
                 })
                 .setNegativeButton(R.string.cancel, null)
                 .show();
+    }
+
+    private void updateListTypeSelectionUI(DialogAddListBinding dialogBinding, int selectedType) {
+        int activeColor = resolveThemeColor(androidx.appcompat.R.attr.colorPrimary);
+        int inactiveColor = resolveThemeColor(R.attr.appCardStrokeColor);
+        int activeStrokeWidth = dpToPx(2);
+        int inactiveStrokeWidth = dpToPx(1);
+
+        styleTypeCard(dialogBinding.cardTypeStandard, selectedType == VocabularyList.TYPE_STANDARD,
+                activeColor, inactiveColor, activeStrokeWidth, inactiveStrokeWidth);
+        styleTypeCard(dialogBinding.cardTypeSimple, selectedType == VocabularyList.TYPE_SIMPLE,
+                activeColor, inactiveColor, activeStrokeWidth, inactiveStrokeWidth);
+        styleTypeCard(dialogBinding.cardTypeDictionary, selectedType == VocabularyList.TYPE_DICTIONARY,
+                activeColor, inactiveColor, activeStrokeWidth, inactiveStrokeWidth);
+    }
+
+    private void styleTypeCard(
+            MaterialCardView card,
+            boolean isSelected,
+            int activeColor,
+            int inactiveColor,
+            int activeWidth,
+            int inactiveWidth
+    ) {
+        card.setStrokeColor(isSelected ? activeColor : inactiveColor);
+        card.setStrokeWidth(isSelected ? activeWidth : inactiveWidth);
+    }
+
+    private int resolveThemeColor(int attrResId) {
+        TypedValue typedValue = new TypedValue();
+        getTheme().resolveAttribute(attrResId, typedValue, true);
+        return typedValue.data;
+    }
+
+    private int dpToPx(int dp) {
+        return Math.round(TypedValue.applyDimension(
+                TypedValue.COMPLEX_UNIT_DIP, dp, getResources().getDisplayMetrics()
+        ));
     }
 
     private void confirmDeleteList(VocabularyListWithCount list) {

@@ -6,17 +6,25 @@
     <string name="list_desc_hint">Beschreibung (optional)</string>
     <string name="empty_lists">Noch keine Listen erstellt.\nTippe unten auf +, um zu beginnen!</string>
     <string name="empty_words">Noch keine Wörter in dieser Liste.\nFüge Wörter oder einfache Sätze hinzu, um zu üben!</string>
+    <string name="empty_search_results">Keine passenden Wörter gefunden.</string>
     <string name="add_word">Wort hinzufügen</string>
     <string name="primary_text_hint">Hauptwort oder -satz</string>
+    <string name="simple_word_hint">Wort oder Begriff</string>
+    <string name="dict_word_hint">Hauptwort</string>
+    <string name="dict_description_hint">Beschreibung oder Definition</string>
     <string name="association_text_hint">Zugehöriger Text 1 (erforderlich)</string>
     <string name="association_text_2_hint">Zugehöriger Text 2 (optional)</string>
     <string name="association_text_3_hint">Zugehöriger Text 3 (optional)</string>
     <string name="save">Speichern</string>
     <string name="cancel">Abbrechen</string>
+    <string name="edit">Bearbeiten</string>
     <string name="start_game">Mischen</string>
     <string name="choose_sort_mode">Übungsmodus</string>
+    <string name="choose_sort_mode_subtitle">Wähle die gewünschte Übungsrichtung:</string>
     <string name="sort_mode_normal">Hauptwort → Zugehörig</string>
+    <string name="sort_mode_normal_desc">Zeigt den Haupttext und du gibst den zugehörigen ein</string>
     <string name="sort_mode_reverse">Zugehörig → Hauptwort</string>
+    <string name="sort_mode_reverse_desc">Zeigt 1 zugehörigen Text und du gibst das Hauptwort ein</string>
     <string name="check_answer">Prüfen</string>
     <string name="next_word">Nächstes Wort</string>
     <string name="finish_game">Sitzung beenden</string>
@@ -29,6 +37,53 @@
     <string name="confirm_delete_word">Möchtest du \"%1$s\" wirklich aus dieser Liste löschen?</string>
     <string name="delete_word_title">Wort löschen</string>
     <string name="delete_list_title">Liste löschen</string>
+
+    <!-- Listentypen -->
+    <string name="list_type_label">Listentyp</string>
+    <string name="list_type_standard_title">Vokabeln (Hauptwort + Zugehörig)</string>
+    <string name="list_type_standard_desc">Speichert Hauptwort und bis zu 3 zugehörige Texte (max. 20 Zeichen)</string>
+    <string name="list_type_simple_title">Einfache Liste (Nur Wörter)</string>
+    <string name="list_type_simple_desc">Speichert nur Wörter ohne Zuordnungen und ohne Spiel (max. 20 Zeichen)</string>
+    <string name="list_type_dictionary_title">Wörterbuch (Wort + Beschreibung)</string>
+    <string name="list_type_dictionary_desc">Speichert Wort und Beschreibung mit Details, Wortart und Definitions-Quiz</string>
+    <string name="list_type_standard_badge">Vokabeln</string>
+    <string name="list_type_simple_badge">Einfach</string>
+    <string name="list_type_dictionary_badge">Wörterbuch</string>
+
+    <!-- Suche & Sortierung -->
+    <string name="search_words_hint">Wörter suchen…</string>
+    <string name="sort_by_title">Liste sortieren nach</string>
+    <string name="sort_order_newest">Neueste zuerst</string>
+    <string name="sort_order_oldest">Älteste zuerst</string>
+    <string name="sort_order_alpha_asc">Alphabetisch (A → Z)</string>
+    <string name="sort_order_alpha_desc">Alphabetisch (Z → A)</string>
+
+    <!-- Wortdetails -->
+    <string name="word_detail_title">Wortdetails</string>
+    <string name="dict_word_label">Wort</string>
+    <string name="dict_description_label">Beschreibung</string>
+    <string name="part_of_speech_label">Wortart</string>
+    <string name="part_of_speech_empty">Nicht festgelegt</string>
+    <string name="part_of_speech_tap_hint">Tippen, um die Wortart hinzuzufügen oder zu ändern</string>
+    <string name="choose_part_of_speech">Wortart</string>
+    <string name="part_of_speech_custom_hint">Wortart eingeben</string>
+    <string name="clear_part_of_speech">Löschen</string>
+    <string name="edit_word_and_desc">Wort und Beschreibung bearbeiten</string>
+
+    <string-array name="parts_of_speech_options">
+        <item>Substantiv</item>
+        <item>Verb</item>
+        <item>Adjektiv</item>
+        <item>Adverb</item>
+        <item>Pronomen</item>
+        <item>Präposition</item>
+        <item>Konjunktion</item>
+        <item>Interjektion</item>
+        <item>Artikel</item>
+        <item>Numerale</item>
+        <item>Ausdruck</item>
+        <item>Andere (eingeben…)</item>
+    </string-array>
 
     <!-- Tagessträhne -->
     <string name="daily_streak_single">🔥 %1$d Tag Serie</string>
@@ -76,6 +131,8 @@
     <!-- Hinweise und Toasts -->
     <string name="toast_list_name_empty">Listenname darf nicht leer sein</string>
     <string name="toast_fill_both_fields">Bitte Haupttext und mindestens den 1. zugehörigen Text ausfüllen</string>
+    <string name="toast_fill_primary_field">Bitte gib ein Wort ein</string>
+    <string name="toast_fill_dict_fields">Bitte Wort und Beschreibung ausfüllen</string>
     <string name="toast_add_word_first">Füge mindestens ein Wort hinzu, bevor du beginnst!</string>
     <string name="toast_invalid_list">Ungültige Liste</string>
     <string name="word_count_single">1 Wort</string>

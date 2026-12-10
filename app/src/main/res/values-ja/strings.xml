@@ -6,17 +6,25 @@
     <string name="list_desc_hint">説明（任意）</string>
     <string name="empty_lists">単語帳がまだありません。\n下の + ボタンをタップして作成しましょう！</string>
     <string name="empty_words">この単語帳にはまだ単語がありません。\n単語や簡単なフレーズを追加して練習を始めましょう！</string>
+    <string name="empty_search_results">検索に一致する単語が見つかりませんでした。</string>
     <string name="add_word">単語を追加</string>
     <string name="primary_text_hint">主単語またはフレーズ</string>
+    <string name="simple_word_hint">単語または用語</string>
+    <string name="dict_word_hint">見出し語</string>
+    <string name="dict_description_hint">説明または意味</string>
     <string name="association_text_hint">関連テキスト 1（必須）</string>
     <string name="association_text_2_hint">関連テキスト 2（任意）</string>
     <string name="association_text_3_hint">関連テキスト 3（任意）</string>
     <string name="save">保存</string>
     <string name="cancel">キャンセル</string>
+    <string name="edit">編集</string>
     <string name="start_game">シャッフル</string>
     <string name="choose_sort_mode">練習モード</string>
+    <string name="choose_sort_mode_subtitle">練習の方向を選んでください：</string>
     <string name="sort_mode_normal">主単語 → 関連語</string>
+    <string name="sort_mode_normal_desc">主単語を表示して関連テキストを入力します</string>
     <string name="sort_mode_reverse">関連語 → 主単語</string>
+    <string name="sort_mode_reverse_desc">関連テキストを1つ表示して主単語を入力します</string>
     <string name="check_answer">確認する</string>
     <string name="next_word">次の単語</string>
     <string name="finish_game">セッション終了</string>
@@ -29,6 +37,53 @@
     <string name="confirm_delete_word">この単語帳から「%1$s」を本当に削除しますか？</string>
     <string name="delete_word_title">単語の削除</string>
     <string name="delete_list_title">単語帳の削除</string>
+
+    <!-- 単語帳の種類 -->
+    <string name="list_type_label">単語帳の種類</string>
+    <string name="list_type_standard_title">標準（主単語 + 関連語）</string>
+    <string name="list_type_standard_desc">主単語と最大3つの関連テキストを保存（最大20文字）</string>
+    <string name="list_type_simple_title">シンプル（単語のみ）</string>
+    <string name="list_type_simple_desc">関連語やクイズなしで単語だけを保存（最大20文字）</string>
+    <string name="list_type_dictionary_title">辞書（単語 + 説明）</string>
+    <string name="list_type_dictionary_desc">単語と詳しい説明、品詞の記録、説明文からのクイズに対応</string>
+    <string name="list_type_standard_badge">標準</string>
+    <string name="list_type_simple_badge">シンプル</string>
+    <string name="list_type_dictionary_badge">辞書</string>
+
+    <!-- 検索と並び替え -->
+    <string name="search_words_hint">単語を検索…</string>
+    <string name="sort_by_title">並び替え</string>
+    <string name="sort_order_newest">新しい順</string>
+    <string name="sort_order_oldest">古い順</string>
+    <string name="sort_order_alpha_asc">アルファベット順 (A → Z)</string>
+    <string name="sort_order_alpha_desc">アルファベット逆順 (Z → A)</string>
+
+    <!-- 単語の詳細 -->
+    <string name="word_detail_title">単語の詳細</string>
+    <string name="dict_word_label">単語</string>
+    <string name="dict_description_label">説明</string>
+    <string name="part_of_speech_label">品詞</string>
+    <string name="part_of_speech_empty">未設定</string>
+    <string name="part_of_speech_tap_hint">タップして品詞を追加または変更</string>
+    <string name="choose_part_of_speech">品詞を選択</string>
+    <string name="part_of_speech_custom_hint">品詞を入力</string>
+    <string name="clear_part_of_speech">クリア</string>
+    <string name="edit_word_and_desc">単語と説明を編集</string>
+
+    <string-array name="parts_of_speech_options">
+        <item>名詞</item>
+        <item>動詞</item>
+        <item>形容詞</item>
+        <item>副詞</item>
+        <item>代名詞</item>
+        <item>前置詞</item>
+        <item>接続詞</item>
+        <item>間投詞</item>
+        <item>冠詞</item>
+        <item>数詞</item>
+        <item>表現</item>
+        <item>その他（入力…）</item>
+    </string-array>
 
     <!-- 連続記録 -->
     <string name="daily_streak_single">🔥 %1$d 日連続</string>
@@ -76,6 +131,8 @@
     <!-- 通知とトースト -->
     <string name="toast_list_name_empty">単語帳名を入力してください</string>
     <string name="toast_fill_both_fields">主単語と少なくとも 1 つ目の関連テキストを入力してください</string>
+    <string name="toast_fill_primary_field">保存する前に単語を入力してください</string>
+    <string name="toast_fill_dict_fields">単語と説明を入力してください</string>
     <string name="toast_add_word_first">復習を始める前に少なくとも1つの単語を追加してください！</string>
     <string name="toast_invalid_list">無効な単語帳です</string>
     <string name="word_count_single">1 単語</string>

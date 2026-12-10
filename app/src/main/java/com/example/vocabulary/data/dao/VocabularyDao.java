@@ -19,7 +19,7 @@ public interface VocabularyDao {
 
     // === Listas ===
 
-    @Query("SELECT l.id, l.name, l.description, l.createdAt, COUNT(i.id) AS itemCount " +
+    @Query("SELECT l.id, l.name, l.description, l.createdAt, l.listType, COUNT(i.id) AS itemCount " +
            "FROM vocabulary_lists l " +
            "LEFT JOIN vocabulary_items i ON l.id = i.listId " +
            "GROUP BY l.id " +
@@ -45,6 +45,9 @@ public interface VocabularyDao {
 
     @Query("SELECT * FROM vocabulary_items WHERE listId = :listId ORDER BY id DESC")
     LiveData<List<VocabularyItem>> getItemsForList(long listId);
+
+    @Query("SELECT * FROM vocabulary_items WHERE id = :itemId")
+    LiveData<VocabularyItem> getItemById(long itemId);
 
     @Query("SELECT * FROM vocabulary_items WHERE listId = :listId")
     List<VocabularyItem> getItemsForListSync(long listId);

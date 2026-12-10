@@ -6,17 +6,25 @@
     <string name="list_desc_hint">描述（可选）</string>
     <string name="empty_lists">暂无词表。\n点击下方 + 按钮开始创建！</string>
     <string name="empty_words">词表中尚无词汇。\n添加单词或简单短语开始学习吧！</string>
+    <string name="empty_search_results">未找到匹配的词汇。</string>
     <string name="add_word">添加词汇</string>
     <string name="primary_text_hint">主词或主短语</string>
+    <string name="simple_word_hint">单词或词条</string>
+    <string name="dict_word_hint">主词</string>
+    <string name="dict_description_hint">释义或说明文本</string>
     <string name="association_text_hint">关联文本 1（必填）</string>
     <string name="association_text_2_hint">关联文本 2（可选）</string>
     <string name="association_text_3_hint">关联文本 3（可选）</string>
     <string name="save">保存</string>
     <string name="cancel">取消</string>
+    <string name="edit">编辑</string>
     <string name="start_game">随机打乱</string>
     <string name="choose_sort_mode">练习模式</string>
+    <string name="choose_sort_mode_subtitle">选择练习方向：</string>
     <string name="sort_mode_normal">主词 → 关联词</string>
+    <string name="sort_mode_normal_desc">显示主词，输入对应的关联文本</string>
     <string name="sort_mode_reverse">关联词 → 主词</string>
+    <string name="sort_mode_reverse_desc">显示 1 个关联文本，输入对应的主词</string>
     <string name="check_answer">检查</string>
     <string name="next_word">下一个</string>
     <string name="finish_game">结束本轮</string>
@@ -29,6 +37,53 @@
     <string name="confirm_delete_word">确定要从词表中删除“%1$s”吗？</string>
     <string name="delete_word_title">删除词汇</string>
     <string name="delete_list_title">删除词表</string>
+
+    <!-- 词表类型 -->
+    <string name="list_type_label">词表类型</string>
+    <string name="list_type_standard_title">标准词汇（主词 + 关联词）</string>
+    <string name="list_type_standard_desc">保存主词及最多 3 个关联文本（最多 20 个字符）</string>
+    <string name="list_type_simple_title">简单列表（仅单词）</string>
+    <string name="list_type_simple_desc">仅保存单词本身，无关联词和打乱练习（最多 20 个字符）</string>
+    <string name="list_type_dictionary_title">词典（单词 + 释义）</string>
+    <string name="list_type_dictionary_desc">保存单词及详细释义，支持词性与按释义猜词</string>
+    <string name="list_type_standard_badge">词汇</string>
+    <string name="list_type_simple_badge">简单</string>
+    <string name="list_type_dictionary_badge">词典</string>
+
+    <!-- 搜索与排序 -->
+    <string name="search_words_hint">搜索词汇…</string>
+    <string name="sort_by_title">词表排序方式</string>
+    <string name="sort_order_newest">最新添加优先</string>
+    <string name="sort_order_oldest">最早添加优先</string>
+    <string name="sort_order_alpha_asc">按字母顺序 (A → Z)</string>
+    <string name="sort_order_alpha_desc">按字母倒序 (Z → A)</string>
+
+    <!-- 单词详情 -->
+    <string name="word_detail_title">词汇详情</string>
+    <string name="dict_word_label">词汇</string>
+    <string name="dict_description_label">释义说明</string>
+    <string name="part_of_speech_label">词性</string>
+    <string name="part_of_speech_empty">未设置</string>
+    <string name="part_of_speech_tap_hint">点击添加或修改词性</string>
+    <string name="choose_part_of_speech">选择词性</string>
+    <string name="part_of_speech_custom_hint">输入词性</string>
+    <string name="clear_part_of_speech">清除</string>
+    <string name="edit_word_and_desc">编辑词汇与释义</string>
+
+    <string-array name="parts_of_speech_options">
+        <item>名词</item>
+        <item>动词</item>
+        <item>形容词</item>
+        <item>副词</item>
+        <item>代词</item>
+        <item>介词</item>
+        <item>连词</item>
+        <item>感叹词</item>
+        <item>冠词</item>
+        <item>数词</item>
+        <item>短语</item>
+        <item>其他（自定义…）</item>
+    </string-array>
 
     <!-- 每日连胜 -->
     <string name="daily_streak_single">🔥 连续 %1$d 天</string>
@@ -76,6 +131,8 @@
     <!-- 提示与弹窗 -->
     <string name="toast_list_name_empty">词表名称不能为空</string>
     <string name="toast_fill_both_fields">请填写主词和至少第 1 个关联文本</string>
+    <string name="toast_fill_primary_field">保存前请填写词汇</string>
+    <string name="toast_fill_dict_fields">请填写词汇和释义</string>
     <string name="toast_add_word_first">请至少添加一个词汇后再开始复习！</string>
     <string name="toast_invalid_list">无效词表</string>
     <string name="word_count_single">1 个词汇</string>

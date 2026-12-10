@@ -30,7 +30,7 @@
             app:layout_constraintEnd_toStartOf="@id/btnDeleteList"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            tools:text="Inglês - Vocabulário Básico" />
+            tools:text="Inglês - Vocabulário" />
 
         <TextView
             android:id="@+id/tvListDescription"
@@ -42,7 +42,7 @@
             app:layout_constraintEnd_toStartOf="@id/btnDeleteList"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tvListName"
-            tools:text="Palavras do dia a dia e cumprimentos" />
+            tools:text="Palavras do dia a dia" />
 
         <TextView
             android:id="@+id/tvItemCount"
@@ -59,6 +59,22 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tvListDescription"
             tools:text="15 palavras" />
+
+        <TextView
+            android:id="@+id/tvListTypeBadge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/bg_badge"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="4dp"
+            android:textColor="?attr/appTextSecondaryColor"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="@id/tvItemCount"
+            app:layout_constraintStart_toEndOf="@id/tvItemCount"
+            app:layout_constraintTop_toTopOf="@id/tvItemCount"
+            tools:text="Dicionário" />
 
         <ImageButton
             android:id="@+id/btnDeleteList"

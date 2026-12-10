@@ -27,6 +27,8 @@ public class VocabularyItem {
 
     private long listId;
     private String primaryText;
+
+    @Nullable
     private String associationText;
 
     @Nullable
@@ -35,15 +37,19 @@ public class VocabularyItem {
     @Nullable
     private String associationText3;
 
+    @Nullable
+    private String partOfSpeech;
+
     private int reviewCount;
     private int correctCount;
 
     public VocabularyItem(
             long listId,
             String primaryText,
-            String associationText,
+            @Nullable String associationText,
             @Nullable String associationText2,
             @Nullable String associationText3,
+            @Nullable String partOfSpeech,
             int reviewCount,
             int correctCount
     ) {
@@ -52,13 +58,14 @@ public class VocabularyItem {
         this.associationText = associationText;
         this.associationText2 = associationText2;
         this.associationText3 = associationText3;
+        this.partOfSpeech = partOfSpeech;
         this.reviewCount = reviewCount;
         this.correctCount = correctCount;
     }
 
     @Ignore
-    public VocabularyItem(long listId, String primaryText, String associationText, int reviewCount, int correctCount) {
-        this(listId, primaryText, associationText, null, null, reviewCount, correctCount);
+    public VocabularyItem(long listId, String primaryText, @Nullable String associationText, int reviewCount, int correctCount) {
+        this(listId, primaryText, associationText, null, null, null, reviewCount, correctCount);
     }
 
     public long getId() {
@@ -85,11 +92,12 @@ public class VocabularyItem {
         this.primaryText = primaryText;
     }
 
+    @Nullable
     public String getAssociationText() {
         return associationText;
     }
 
-    public void setAssociationText(String associationText) {
+    public void setAssociationText(@Nullable String associationText) {
         this.associationText = associationText;
     }
 
@@ -111,6 +119,15 @@ public class VocabularyItem {
         this.associationText3 = associationText3;
     }
 
+    @Nullable
+    public String getPartOfSpeech() {
+        return partOfSpeech;
+    }
+
+    public void setPartOfSpeech(@Nullable String partOfSpeech) {
+        this.partOfSpeech = partOfSpeech;
+    }
+
     public int getReviewCount() {
         return reviewCount;
     }
@@ -128,7 +145,7 @@ public class VocabularyItem {
     }
 
     /**
-     * Retorna todas as associações preenchidas (de 1 até 3).
+     * Retorna todas as associações preenchidas (de 0 até 3).
      */
     public List<String> buildAssociationsList() {
         List<String> list = new ArrayList<>();

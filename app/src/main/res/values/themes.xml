@@ -5,12 +5,15 @@
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
         <item name="actionBarSize">?android:attr/actionBarSize</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.Vocabulary.MaterialAlertDialog</item>
 
         <!-- Cores Padrão (Modo Claro por padrão no Base) -->
         <item name="colorPrimary">@color/light_primary</item>
         <item name="colorPrimaryVariant">@color/light_primary_dark</item>
         <item name="colorOnPrimary">@color/white</item>
         <item name="colorSecondary">@color/light_secondary</item>
+        <item name="colorSurface">@color/light_surface</item>
+        <item name="colorOnSurface">@color/light_text_primary</item>
         <item name="android:statusBarColor">@color/light_primary_dark</item>
         <item name="android:windowBackground">@color/light_bg</item>
 
@@ -45,11 +48,14 @@
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
         <item name="actionBarSize">?android:attr/actionBarSize</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.Vocabulary.MaterialAlertDialog</item>
 
         <item name="colorPrimary">@color/dracula_primary</item>
         <item name="colorPrimaryVariant">@color/dracula_primary_dark</item>
         <item name="colorOnPrimary">#282A36</item>
         <item name="colorSecondary">@color/dracula_secondary</item>
+        <item name="colorSurface">@color/dracula_surface</item>
+        <item name="colorOnSurface">@color/dracula_text_primary</item>
         <item name="android:statusBarColor">@color/dracula_primary_dark</item>
         <item name="android:windowBackground">@color/dracula_bg</item>
 
@@ -79,6 +85,8 @@
         <item name="colorPrimaryVariant">@color/coffee_primary_dark</item>
         <item name="colorOnPrimary">@color/white</item>
         <item name="colorSecondary">@color/coffee_secondary</item>
+        <item name="colorSurface">@color/coffee_surface</item>
+        <item name="colorOnSurface">@color/coffee_text_primary</item>
         <item name="android:statusBarColor">@color/coffee_primary_dark</item>
         <item name="android:windowBackground">@color/coffee_bg</item>
 
@@ -100,6 +108,47 @@
         <item name="feedbackErrorBgColor">@color/coffee_error_bg</item>
         <item name="feedbackErrorStrokeColor">@color/coffee_error_stroke</item>
         <item name="feedbackErrorTextColor">@color/coffee_error_text</item>
+    </style>
+
+    <!-- Estilo customizado para todos os Dialogs acompanharem os temas e cantos arredondados -->
+    <style name="ThemeOverlay.Vocabulary.MaterialAlertDialog" parent="ThemeOverlay.MaterialComponents.MaterialAlertDialog">
+        <item name="alertDialogStyle">@style/MaterialAlertDialog.Vocabulary</item>
+        <item name="colorSurface">?attr/appCardBackgroundColor</item>
+        <item name="colorOnSurface">?attr/appTextPrimaryColor</item>
+        <item name="materialAlertDialogTitleTextStyle">@style/Vocabulary.Dialog.Title</item>
+        <item name="materialAlertDialogBodyTextStyle">@style/Vocabulary.Dialog.Body</item>
+        <item name="buttonBarPositiveButtonStyle">@style/Vocabulary.Dialog.PositiveButton</item>
+        <item name="buttonBarNegativeButtonStyle">@style/Vocabulary.Dialog.NegativeButton</item>
+    </style>
+
+    <style name="MaterialAlertDialog.Vocabulary" parent="MaterialAlertDialog.MaterialComponents">
+        <item name="shapeAppearance">@style/ShapeAppearance.Vocabulary.Dialog</item>
+        <item name="backgroundTint">?attr/appCardBackgroundColor</item>
+    </style>
+
+    <style name="ShapeAppearance.Vocabulary.Dialog" parent="ShapeAppearance.MaterialComponents.MediumComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">24dp</item>
+    </style>
+
+    <style name="Vocabulary.Dialog.Title" parent="MaterialAlertDialog.MaterialComponents.Title.Text">
+        <item name="android:textColor">?attr/appTextPrimaryColor</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Vocabulary.Dialog.Body" parent="MaterialAlertDialog.MaterialComponents.Body.Text">
+        <item name="android:textColor">?attr/appTextSecondaryColor</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+
+    <style name="Vocabulary.Dialog.PositiveButton" parent="Widget.MaterialComponents.Button.TextButton.Dialog">
+        <item name="android:textColor">?attr/colorPrimary</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Vocabulary.Dialog.NegativeButton" parent="Widget.MaterialComponents.Button.TextButton.Dialog">
+        <item name="android:textColor">?attr/appTextSecondaryColor</item>
     </style>
 
 </resources>

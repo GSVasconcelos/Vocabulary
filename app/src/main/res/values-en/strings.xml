@@ -6,17 +6,25 @@
     <string name="list_desc_hint">Description (optional)</string>
     <string name="empty_lists">No lists created yet.\nTap the + button below to get started!</string>
     <string name="empty_words">No words in this list yet.\nAdd words or simple phrases to start practicing!</string>
+    <string name="empty_search_results">No matching words found for your search.</string>
     <string name="add_word">Add Word</string>
     <string name="primary_text_hint">Primary word or phrase</string>
+    <string name="simple_word_hint">Word or term</string>
+    <string name="dict_word_hint">Main word</string>
+    <string name="dict_description_hint">Description or definition</string>
     <string name="association_text_hint">Associated text 1 (required)</string>
     <string name="association_text_2_hint">Associated text 2 (optional)</string>
     <string name="association_text_3_hint">Associated text 3 (optional)</string>
     <string name="save">Save</string>
     <string name="cancel">Cancel</string>
+    <string name="edit">Edit</string>
     <string name="start_game">Shuffle</string>
     <string name="choose_sort_mode">Practice Mode</string>
+    <string name="choose_sort_mode_subtitle">Choose which direction you want to practice:</string>
     <string name="sort_mode_normal">Primary → Associated</string>
+    <string name="sort_mode_normal_desc">Shows the primary text and you type the association</string>
     <string name="sort_mode_reverse">Associated → Primary</string>
+    <string name="sort_mode_reverse_desc">Shows 1 associated text and you type the primary one</string>
     <string name="check_answer">Check</string>
     <string name="next_word">Next Word</string>
     <string name="finish_game">Finish Session</string>
@@ -29,6 +37,53 @@
     <string name="confirm_delete_word">Are you sure you want to delete \"%1$s\" from this list?</string>
     <string name="delete_word_title">Delete Word</string>
     <string name="delete_list_title">Delete List</string>
+
+    <!-- List Types -->
+    <string name="list_type_label">List type</string>
+    <string name="list_type_standard_title">Vocabulary (Primary + Associated)</string>
+    <string name="list_type_standard_desc">Saves primary word and up to 3 associated texts (max 20 characters)</string>
+    <string name="list_type_simple_title">Simple List (Words Only)</string>
+    <string name="list_type_simple_desc">Stores words directly without associations or quiz (max 20 characters)</string>
+    <string name="list_type_dictionary_title">Dictionary (Word + Description)</string>
+    <string name="list_type_dictionary_desc">Saves word and descriptive text with details, part of speech, and definition quiz</string>
+    <string name="list_type_standard_badge">Vocabulary</string>
+    <string name="list_type_simple_badge">Simple</string>
+    <string name="list_type_dictionary_badge">Dictionary</string>
+
+    <!-- Search and Sort -->
+    <string name="search_words_hint">Search words…</string>
+    <string name="sort_by_title">Sort list by</string>
+    <string name="sort_order_newest">Newest first (last added)</string>
+    <string name="sort_order_oldest">Oldest first (first added)</string>
+    <string name="sort_order_alpha_asc">Alphabetical (A → Z)</string>
+    <string name="sort_order_alpha_desc">Alphabetical (Z → A)</string>
+
+    <!-- Word Detail (Dictionary) -->
+    <string name="word_detail_title">Word Details</string>
+    <string name="dict_word_label">Word</string>
+    <string name="dict_description_label">Description</string>
+    <string name="part_of_speech_label">Part of Speech</string>
+    <string name="part_of_speech_empty">Not set</string>
+    <string name="part_of_speech_tap_hint">Tap to add or change the part of speech</string>
+    <string name="choose_part_of_speech">Part of Speech</string>
+    <string name="part_of_speech_custom_hint">Type the part of speech</string>
+    <string name="clear_part_of_speech">Clear</string>
+    <string name="edit_word_and_desc">Edit Word and Description</string>
+
+    <string-array name="parts_of_speech_options">
+        <item>Noun</item>
+        <item>Verb</item>
+        <item>Adjective</item>
+        <item>Adverb</item>
+        <item>Pronoun</item>
+        <item>Preposition</item>
+        <item>Conjunction</item>
+        <item>Interjection</item>
+        <item>Article</item>
+        <item>Numeral</item>
+        <item>Expression</item>
+        <item>Other (type…)</item>
+    </string-array>
 
     <!-- Daily Streak -->
     <string name="daily_streak_single">🔥 %1$d day streak</string>
@@ -76,6 +131,8 @@
     <!-- Alerts and Toasts -->
     <string name="toast_list_name_empty">List name cannot be blank</string>
     <string name="toast_fill_both_fields">Please fill the primary text and at least the 1st associated text</string>
+    <string name="toast_fill_primary_field">Please enter a word before saving</string>
+    <string name="toast_fill_dict_fields">Please fill both the word and the description</string>
     <string name="toast_add_word_first">Add at least one word before starting recall!</string>
     <string name="toast_invalid_list">Invalid list</string>
     <string name="word_count_single">1 word</string>

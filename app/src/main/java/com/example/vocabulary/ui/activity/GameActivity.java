@@ -19,6 +19,7 @@ public class GameActivity extends BaseActivity {
     public static final String EXTRA_LIST_ID = "extra_list_id";
     public static final String EXTRA_LIST_NAME = "extra_list_name";
     public static final String EXTRA_REVERSE_MODE = "extra_reverse_mode";
+    public static final String EXTRA_DICTIONARY_MODE = "extra_dictionary_mode";
 
     private ActivityGameBinding binding;
     private GameViewModel viewModel;
@@ -26,6 +27,7 @@ public class GameActivity extends BaseActivity {
     private long listId = -1L;
     private String listName = "";
     private boolean reverseMode = false;
+    private boolean dictionaryMode = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -40,6 +42,7 @@ public class GameActivity extends BaseActivity {
         listName = getIntent().getStringExtra(EXTRA_LIST_NAME);
         if (listName == null) listName = "";
         reverseMode = getIntent().getBooleanExtra(EXTRA_REVERSE_MODE, false);
+        dictionaryMode = getIntent().getBooleanExtra(EXTRA_DICTIONARY_MODE, false);
 
         viewModel = new ViewModelProvider(this).get(GameViewModel.class);
 
@@ -106,7 +109,9 @@ public class GameActivity extends BaseActivity {
 
     private void observeViewModel() {
         viewModel.getIsReverseMode().observe(this, isReverse -> {
-            if (Boolean.TRUE.equals(isReverse)) {
+            if (dictionaryMode) {
+                binding.tvPromptCardLabel.setText(R.string.dict_description_label);
+            } else if (Boolean.TRUE.equals(isReverse)) {
                 binding.tvPromptCardLabel.setText(R.string.association_word_card_label);
             } else {
                 binding.tvPromptCardLabel.setText(R.string.primary_word_card_label);
@@ -133,6 +138,14 @@ public class GameActivity extends BaseActivity {
         viewModel.getPromptText().observe(this, text -> {
             if (text != null) {
                 binding.tvPrimaryWord.setText(text);
+                int len = text.trim().length();
+                if (len <= 20) {
+                    binding.tvPrimaryWord.setTextSize(TypedValue.COMPLEX_UNIT_SP, 32f);
+                } else if (len <= 75) {
+                    binding.tvPrimaryWord.setTextSize(TypedValue.COMPLEX_UNIT_SP, 23f);
+                } else {
+                    binding.tvPrimaryWord.setTextSize(TypedValue.COMPLEX_UNIT_SP, 18f);
+                }
             }
         });
 

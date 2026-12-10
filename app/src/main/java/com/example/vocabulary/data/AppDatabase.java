@@ -13,7 +13,7 @@ import com.example.vocabulary.data.dao.VocabularyDao;
 import com.example.vocabulary.data.model.VocabularyItem;
 import com.example.vocabulary.data.model.VocabularyList;
 
-@Database(entities = {VocabularyList.class, VocabularyItem.class}, version = 2, exportSchema = false)
+@Database(entities = {VocabularyList.class, VocabularyItem.class}, version = 3, exportSchema = false)
 public abstract class AppDatabase extends RoomDatabase {
 
     public abstract VocabularyDao vocabularyDao();
@@ -28,6 +28,14 @@ public abstract class AppDatabase extends RoomDatabase {
         }
     };
 
+    static final Migration MIGRATION_2_3 = new Migration(2, 3) {
+        @Override
+        public void migrate(@NonNull SupportSQLiteDatabase database) {
+            database.execSQL("ALTER TABLE vocabulary_lists ADD COLUMN listType INTEGER NOT NULL DEFAULT 0");
+            database.execSQL("ALTER TABLE vocabulary_items ADD COLUMN partOfSpeech TEXT");
+        }
+    };
+
     public static AppDatabase getDatabase(final Context context) {
         if (INSTANCE == null) {
             synchronized (AppDatabase.class) {
@@ -37,7 +45,7 @@ public abstract class AppDatabase extends RoomDatabase {
                             AppDatabase.class,
                             "vocabulary_database"
                     )
-                    .addMigrations(MIGRATION_1_2)
+                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
                     .fallbackToDestructiveMigration()
                     .build();
                 }

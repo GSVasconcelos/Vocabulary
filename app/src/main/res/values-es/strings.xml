@@ -6,17 +6,25 @@
     <string name="list_desc_hint">Descripción (opcional)</string>
     <string name="empty_lists">No hay listas creadas todavía.\n¡Toca el botón + abajo para empezar!</string>
     <string name="empty_words">No hay palabras en esta lista.\n¡Añade palabras o frases simples para empezar a practicar!</string>
+    <string name="empty_search_results">No se encontraron palabras para tu búsqueda.</string>
     <string name="add_word">Añadir Palabra</string>
     <string name="primary_text_hint">Palabra o frase principal</string>
+    <string name="simple_word_hint">Palabra o término</string>
+    <string name="dict_word_hint">Palabra principal</string>
+    <string name="dict_description_hint">Descripción o definición</string>
     <string name="association_text_hint">Texto asociado 1 (obligatorio)</string>
     <string name="association_text_2_hint">Texto asociado 2 (opcional)</string>
     <string name="association_text_3_hint">Texto asociado 3 (opcional)</string>
     <string name="save">Guardar</string>
     <string name="cancel">Cancelar</string>
+    <string name="edit">Editar</string>
     <string name="start_game">Barajar</string>
     <string name="choose_sort_mode">Modo de Repaso</string>
+    <string name="choose_sort_mode_subtitle">Elige en qué dirección quieres practicar:</string>
     <string name="sort_mode_normal">Principal → Asociado</string>
+    <string name="sort_mode_normal_desc">Muestra el texto principal y escribes el asociado</string>
     <string name="sort_mode_reverse">Asociado → Principal</string>
+    <string name="sort_mode_reverse_desc">Muestra 1 texto asociado y escribes el principal</string>
     <string name="check_answer">Comprobar</string>
     <string name="next_word">Siguiente Palabra</string>
     <string name="finish_game">Finalizar Sesión</string>
@@ -29,6 +37,53 @@
     <string name="confirm_delete_word">¿Seguro que deseas eliminar \"%1$s\" de esta lista?</string>
     <string name="delete_word_title">Eliminar Palabra</string>
     <string name="delete_list_title">Eliminar Lista</string>
+
+    <!-- Tipos de lista -->
+    <string name="list_type_label">Tipo de lista</string>
+    <string name="list_type_standard_title">Vocabulario (Principal + Asociado)</string>
+    <string name="list_type_standard_desc">Guarda palabra principal y hasta 3 textos asociados (máx. 20 caracteres)</string>
+    <string name="list_type_simple_title">Lista Simple (Solo Palabras)</string>
+    <string name="list_type_simple_desc">Guarda solo palabras directas sin asociaciones ni juego (máx. 20 caracteres)</string>
+    <string name="list_type_dictionary_title">Diccionario (Palabra + Descripción)</string>
+    <string name="list_type_dictionary_desc">Guarda palabra y texto descriptivo con detalles, clase morfológica y juego por definición</string>
+    <string name="list_type_standard_badge">Vocabulario</string>
+    <string name="list_type_simple_badge">Simple</string>
+    <string name="list_type_dictionary_badge">Diccionario</string>
+
+    <!-- Búsqueda y Orden -->
+    <string name="search_words_hint">Buscar palabras…</string>
+    <string name="sort_by_title">Ordenar la lista por</string>
+    <string name="sort_order_newest">Más recientes primero</string>
+    <string name="sort_order_oldest">Más antiguos primero</string>
+    <string name="sort_order_alpha_asc">Orden alfabético (A → Z)</string>
+    <string name="sort_order_alpha_desc">Orden alfabético (Z → A)</string>
+
+    <!-- Detalles de la palabra -->
+    <string name="word_detail_title">Detalles de la Palabra</string>
+    <string name="dict_word_label">Palabra</string>
+    <string name="dict_description_label">Descripción</string>
+    <string name="part_of_speech_label">Clase Morfológica</string>
+    <string name="part_of_speech_empty">Sin definir</string>
+    <string name="part_of_speech_tap_hint">Toca para añadir o cambiar la clase morfológica</string>
+    <string name="choose_part_of_speech">Clase Morfológica</string>
+    <string name="part_of_speech_custom_hint">Escribe la clase morfológica</string>
+    <string name="clear_part_of_speech">Limpiar</string>
+    <string name="edit_word_and_desc">Editar Palabra y Descripción</string>
+
+    <string-array name="parts_of_speech_options">
+        <item>Sustantivo</item>
+        <item>Verbo</item>
+        <item>Adjetivo</item>
+        <item>Adverbio</item>
+        <item>Pronombre</item>
+        <item>Preposición</item>
+        <item>Conjunción</item>
+        <item>Interjección</item>
+        <item>Artículo</item>
+        <item>Numeral</item>
+        <item>Expresión</item>
+        <item>Otra (escribir…)</item>
+    </string-array>
 
     <!-- Racha diaria -->
     <string name="daily_streak_single">🔥 %1$d día de racha</string>
@@ -76,6 +131,8 @@
     <!-- Alertas y Toasts -->
     <string name="toast_list_name_empty">El nombre de la lista no puede estar vacío</string>
     <string name="toast_fill_both_fields">Completa el texto principal y al menos el 1er texto asociado</string>
+    <string name="toast_fill_primary_field">Escribe una palabra antes de guardar</string>
+    <string name="toast_fill_dict_fields">Completa la palabra y la descripción</string>
     <string name="toast_add_word_first">¡Añade al menos una palabra antes de iniciar el repaso!</string>
     <string name="toast_invalid_list">Lista inválida</string>
     <string name="word_count_single">1 palabra</string>

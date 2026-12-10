@@ -33,7 +33,14 @@
         <activity
             android:name=".ui.activity.SettingsActivity"
             android:exported="false"
-            android:parentActivityName=".ui.activity.MainActivity" /> <!-- Suporte para persistência de idioma por app (AndroidX) -->
+            android:parentActivityName=".ui.activity.MainActivity" />
+
+        <!-- Tela de Detalhes da Palavra (Dicionário) -->
+        <activity
+            android:name=".ui.activity.WordDetailActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.activity.ListDetailActivity"
+            android:windowSoftInputMode="adjustResize" /> <!-- Suporte para persistência de idioma por app (AndroidX) -->
         <service
             android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"
             android:enabled="false"

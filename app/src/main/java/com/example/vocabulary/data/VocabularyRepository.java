@@ -42,9 +42,10 @@ public class VocabularyRepository {
         return dao.getListById(listId);
     }
 
-    public void insertList(String name, String description) {
+    public void insertList(String name, String description, int listType) {
         executorService.execute(() -> {
-            VocabularyList list = new VocabularyList(name.trim(), description.trim(), System.currentTimeMillis());
+            String cleanDesc = description != null ? description.trim() : "";
+            VocabularyList list = new VocabularyList(name.trim(), cleanDesc, System.currentTimeMillis(), listType);
             dao.insertList(list);
         });
     }
@@ -57,6 +58,10 @@ public class VocabularyRepository {
         return dao.getItemsForList(listId);
     }
 
+    public LiveData<VocabularyItem> getItemById(long itemId) {
+        return dao.getItemById(itemId);
+    }
+
     public void getItemsForListSync(long listId, WordsCallback callback) {
         executorService.execute(() -> {
             List<VocabularyItem> words = dao.getItemsForListSync(listId);
@@ -64,26 +69,36 @@ public class VocabularyRepository {
         });
     }
 
-    public void insertItem(long listId, String primaryText, String associationText, String associationText2, String associationText3) {
+    public void insertItem(
+            long listId,
+            String primaryText,
+            String associationText,
+            String associationText2,
+            String associationText3,
+            String partOfSpeech
+    ) {
         executorService.execute(() -> {
-            String assoc2 = (associationText2 != null && !associationText2.trim().isEmpty())
-                    ? associationText2.trim()
-                    : null;
-            String assoc3 = (associationText3 != null && !associationText3.trim().isEmpty())
-                    ? associationText3.trim()
-                    : null;
+            String assoc1 = normalizeNullable(associationText);
+            String assoc2 = normalizeNullable(associationText2);
+            String assoc3 = normalizeNullable(associationText3);
+            String pos = normalizeNullable(partOfSpeech);
 
             VocabularyItem item = new VocabularyItem(
                     listId,
                     primaryText.trim(),
-                    associationText.trim(),
+                    assoc1,
                     assoc2,
                     assoc3,
+                    pos,
                     0,
                     0
             );
             dao.insertItem(item);
         });
+    }
+
+    public void updateItem(VocabularyItem item) {
+        executorService.execute(() -> dao.updateItem(item));
     }
 
     public void deleteItem(VocabularyItem item) {
@@ -92,5 +107,12 @@ public class VocabularyRepository {
 
     public void recordReviewResult(long itemId, boolean isCorrect) {
         executorService.execute(() -> dao.recordReviewResult(itemId, isCorrect));
+    }
+
+    private String normalizeNullable(String text) {
+        if (text == null || text.trim().isEmpty()) {
+            return null;
+        }
+        return text.trim();
     }
 }
